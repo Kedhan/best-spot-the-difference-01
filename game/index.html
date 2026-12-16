@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Twin Harbor Market — Spot the Difference</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E⚓%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <header id="hud">
+    <div id="brand">
+      <div id="logo">⚓</div>
+      <div>
+        <h1>Twin Harbor Market</h1>
+        <p id="level-name">Level 1 · Morning Market</p>
+      </div>
+    </div>
+    <div id="counter-box">
+      <div id="counter">Found 0/7 · 7 remaining</div>
+      <div id="dots"></div>
+    </div>
+    <div id="stats">
+      <div class="stat"><span class="stat-label">TIME</span><span id="timer">3:00</span></div>
+      <div class="stat"><span class="stat-label">SCORE</span><span id="score">0</span></div>
+    </div>
+    <div id="buttons">
+      <button id="hint-btn" title="Hint (H)">💡 Hint <span id="hints-left">3</span></button>
+      <button id="restart-btn" title="Restart level (R)">↻</button>
+      <button id="sound-btn" title="Sound on/off">🔊</button>
+    </div>
+  </header>
+
+  <main id="stage">
+    <figure class="panel-wrap" id="wrap-left">
+      <canvas id="panel-left" width="612" height="640"></canvas>
+      <figcaption class="panel-tag">ORIGINAL</figcaption>
+    </figure>
+    <div id="vs-badge">7<br>diffs</div>
+    <figure class="panel-wrap" id="wrap-right">
+      <canvas id="panel-right" width="612" height="640"></canvas>
+      <figcaption class="panel-tag twin">TWIN</figcaption>
+    </figure>
+    <canvas id="fx" width="1280" height="800"></canvas>
+
+    <section id="overlay" class="hidden">
+      <div id="overlay-card">
+        <div id="overlay-emoji">⚓</div>
+        <h2 id="overlay-title">Twin Harbor Market</h2>
+        <p id="overlay-text">Two harbor scenes, seven sneaky differences.<br>
+        Click a difference on either picture to mark it.<br>
+        Wrong clicks cost 5 seconds — hints are precious!</p>
+        <div id="overlay-stars" class="hidden"></div>
+        <div id="overlay-score" class="hidden"></div>
+        <div id="level-picker">
+          <button class="level-btn" data-level="0">1 · Morning</button>
+          <button class="level-btn" data-level="1">2 · Sunset</button>
+          <button class="level-btn" data-level="2">3 · Night Fair</button>
+        </div>
+        <button id="overlay-main-btn">▶ Start hunting</button>
+        <p id="overlay-keys">Keys: <b>H</b> hint · <b>R</b> restart · <b>1–3</b> level</p>
+      </div>
+    </section>
+  </main>
+
+  <footer id="footbar">
+    <span id="message">Find all 7 differences between the two harbor scenes!</span>
+    <span id="mistakes"></span>
+  </footer>
+</div>
+<script type="module" src="game.js"></script>
+</body>
+</html>
